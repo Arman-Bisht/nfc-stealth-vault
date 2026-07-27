@@ -1,31 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #3b82f6; /* Blue-500 */
-  --color-brand-dark: #2563eb; /* Blue-600 */
-  --color-surface: #1f2937; /* Gray-800 */
-  --color-surface-hover: #374151; /* Gray-700 */
+  --color-brand: #6366f1; /* Solid Indigo 500 */
+  --color-brand-dark: #4f46e5; /* Solid Indigo 600 */
+  --color-surface: #171717; /* Neutral 900 */
+  --color-surface-hover: #262626; /* Neutral 800 */
+  --color-border: #262626; /* Neutral 800 */
 }
 
 @layer base {
   body {
-    @apply bg-gray-950 text-gray-100 font-sans antialiased;
+    @apply bg-[#0a0a0a] text-neutral-300 font-sans antialiased selection:bg-brand/30;
   }
 }
 
-/* Micro-animations and custom scrollbar */
+/* Premium Minimalist Components (No Gradients) */
 .glass-panel {
-  @apply bg-surface/80 backdrop-blur-md border border-gray-700/50 rounded-2xl shadow-xl;
+  @apply bg-[#0f0f0f] border border-border rounded-2xl shadow-xl transition-all;
 }
 
 .input-field {
-  @apply w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all;
+  @apply w-full bg-[#171717] border border-border rounded-xl px-4 py-3 text-neutral-100 placeholder-neutral-600 focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand transition-colors;
 }
 
 .btn-primary {
-  @apply bg-brand hover:bg-brand-dark text-white font-medium py-3 px-6 rounded-xl transition-all shadow-lg shadow-brand/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply bg-brand hover:bg-brand-dark text-white font-medium py-3 px-6 rounded-xl transition-all shadow-sm active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-2;
 }
 
 .btn-secondary {
-  @apply bg-surface hover:bg-surface-hover text-gray-200 border border-gray-600 font-medium py-3 px-6 rounded-xl transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply bg-surface hover:bg-surface-hover text-neutral-200 border border-border font-medium py-3 px-6 rounded-xl transition-colors active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-2;
+}
+
+.tab-btn {
+  @apply flex-1 py-2.5 px-4 rounded-xl text-sm font-medium transition-all duration-200 ease-out;
+}
+.tab-btn-active {
+  @apply bg-surface text-white border border-border shadow-sm;
+}
+.tab-btn-inactive {
+  @apply text-neutral-500 hover:text-neutral-300 hover:bg-[#111];
 }
